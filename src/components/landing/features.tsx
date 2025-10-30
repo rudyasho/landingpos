@@ -1,63 +1,86 @@
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { BarChart, Boxes, Flame, TrendingUp, Banknote, Coffee } from "lucide-react";
+import { BadgeCheck, LogIn, Store, Settings, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Button } from "../ui/button";
 
-const features = [
+const processSteps = [
   {
-    icon: <BarChart className="w-10 h-10 text-primary" />,
-    title: "Dynamic Dashboard",
-    description: "Get a real-time overview of your business with our customizable and insightful dashboard.",
+    icon: <LogIn className="w-8 h-8 text-primary" />,
+    title: "Quick Registration",
+    description: "Sign up and get started in minutes with our straightforward process.",
   },
   {
-    icon: <Boxes className="w-10 h-10 text-primary" />,
-    title: "Stock Management",
-    description: "Track your green beans, roasted coffee, and packaging materials effortlessly.",
+    icon: <Store className="w-8 h-8 text-primary" />,
+    title: "Set Up Your Store",
+    description: "Easily configure your store settings, products, and payment methods.",
   },
   {
-    icon: <Flame className="w-10 h-10 text-primary" />,
-    title: "Roasting Management",
-    description: "Log your roast profiles, track consistency, and analyze results to perfect your craft.",
+    icon: <Settings className="w-8 h-8 text-primary" />,
+    title: "Customize Your Solution",
+    description: "Personalize your POS with our tools and create a custom setup to fit with Quip.",
   },
-  {
-    icon: <TrendingUp className="w-10 h-10 text-primary" />,
-    title: "Sales Management",
-    description: "Manage wholesale and retail orders, track payments, and generate invoices in one place.",
-  },
-  {
-    icon: <Banknote className="w-10 h-10 text-primary" />,
-    title: "Financial Management",
-    description: "Integrate with your accounting software and get a clear picture of your financial health.",
-  },
-  {
-    icon: <Coffee className="w-10 h-10 text-primary" />,
-    title: "Cupping & Quality Control",
-    description: "Organize cupping sessions, record sensory data, and maintain the highest quality standards.",
-  }
+];
+
+
+const checkList = [
+  { text: "Smooth Payment"},
+  { text: "Fast Checkouts"},
+  { text: "Less Workouts"},
 ];
 
 export function Features() {
+  const image = PlaceHolderImages.find(p => p.id === 'features-pos');
+
   return (
-    <section id="features" className="w-full py-20 md:py-32 bg-background">
+    <section id="features" className="w-full py-20 md:py-32 bg-background bg-grid">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-headline text-primary">Powerful Features for Your Roastery</h2>
-          <p className="mt-4 max-w-2xl mx-auto text-lg font-body text-muted-foreground">
-            Everything you need to run a successful coffee business, all in one platform.
-          </p>
+        <div className="text-center mb-16">
+          <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm text-primary mb-4">
+            HOW IT WORKS
+          </div>
+          <h2 className="text-4xl md:text-5xl font-headline text-foreground">Simple To Process To Start</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <Card key={index} className="bg-card hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2">
-              <CardHeader className="items-center text-center">
-                <div className="p-4 bg-primary/10 rounded-full mb-4">
-                  {feature.icon}
-                </div>
-                <CardTitle className="font-headline text-2xl">{feature.title}</CardTitle>
-                <CardDescription className="font-body text-base text-balance pt-2">
-                  {feature.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-24">
+          {processSteps.map((step, index) => (
+             <div key={index} className="flex flex-col items-center text-center relative">
+               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 border border-primary/20 mb-4">
+                {step.icon}
+               </div>
+               <h3 className="font-headline text-2xl text-foreground">{step.title}</h3>
+               <p className="mt-2 font-body text-muted-foreground text-balance">
+                 {step.description}
+               </p>
+               {index < processSteps.length - 1 && (
+                <div className="hidden md:block absolute top-8 left-1/2 w-full h-px bg-border -translate-y-1/2" style={{transform: 'translateX(50%)'}}></div>
+               )}
+             </div>
           ))}
+        </div>
+        
+        <div className="bg-card p-8 md:p-12 rounded-2xl border-border shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="flex flex-col justify-center">
+              <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm text-primary mb-4 self-start">
+                QUIP POS SOFTWARE
+              </div>
+              <h2 className="text-4xl md:text-5xl font-headline text-foreground text-balance">Business With Our Cutting Edge Quip POS Software</h2>
+              <div className="mt-8 space-y-4">
+                {checkList.map((item, index) => (
+                  <div key={index} className="flex items-center gap-3 bg-muted/50 p-4 rounded-lg">
+                    <BadgeCheck className="w-6 h-6 text-green-500" />
+                    <span className="font-body text-lg text-foreground">{item.text}</span>
+                  </div>
+                ))}
+              </div>
+              <Button size="lg" className="mt-8 self-start bg-primary hover:bg-primary/90 text-primary-foreground">
+                Get Started Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </div>
+            <div className="relative aspect-[4/3] rounded-lg overflow-hidden group">
+              {image && <Image src={image.imageUrl} alt={image.description} data-ai-hint={image.imageHint} fill className="object-contain object-center transition-transform duration-500 group-hover:scale-105 animate-float"/>}
+            </div>
+          </div>
         </div>
       </div>
     </section>

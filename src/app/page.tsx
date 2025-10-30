@@ -5,15 +5,13 @@ import { Testimonials } from '@/components/landing/testimonials';
 import { Pricing } from '@/components/landing/pricing';
 import { Cta } from '@/components/landing/cta';
 import { Footer } from '@/components/landing/footer';
-import { Preloader } from '@/components/landing/preloader';
 import { BackToTopButton } from '@/components/landing/back-to-top';
 import { AnimatedWrapper } from '@/components/landing/animated-wrapper';
 
 export default function Home() {
   return (
     <>
-      <Preloader />
-      <main className="flex min-h-screen flex-col items-center justify-between">
+      <main className="flex min-h-screen flex-col items-center justify-between overflow-x-hidden">
         <Header />
         
         <AnimatedWrapper>
